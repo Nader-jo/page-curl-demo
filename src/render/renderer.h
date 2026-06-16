@@ -4,7 +4,7 @@
 #include "math_utils.h"
 #include "config.h"
 
-// The off-screen canvas and display — defined in main.cpp.
+// The off-screen canvas and display - defined in main.cpp.
 extern Arduino_Canvas *cv;
 extern Arduino_GFX *gfx;
 

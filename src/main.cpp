@@ -29,7 +29,7 @@ Arduino_GFX *gfx = new Arduino_ST7789(
     SCREEN_W, SCREEN_H,
     34, 0, 34, 0);
 
-// Off-screen canvas — defined here, declared extern in renderer.h
+// Off-screen canvas - defined here, declared extern in renderer.h
 Arduino_Canvas *cv = nullptr;
 
 // ============================================================================
@@ -98,14 +98,14 @@ static void pollTouch()
 void setup()
 {
     Serial.begin(115200);
-    Serial.println("Page Curl Demo — ESP32-S3 Touch LCD 1.47");
+    Serial.println("Page Curl Demo - ESP32-S3 Touch LCD 1.47");
 
     // Hardware reset — matches the Arduino example exactly
     pinMode(PIN_LCD_HW_RST, OUTPUT);
     digitalWrite(PIN_LCD_HW_RST, 0);
     delay(10);
     digitalWrite(PIN_LCD_HW_RST, 1);
-
+    
     // Display
     gfx->begin();
     lcd_reg_init();

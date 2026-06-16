@@ -210,7 +210,7 @@ void onTouchMove(int x, int y, uint32_t now)
     x = clampi(x, 0, SCREEN_W - 1);
     y = clampi(y, 0, SCREEN_H - 1);
 
-    // Middle-edge swipes are horizontal only — lock Y to avoid jitter.
+    // Middle-edge swipes are horizontal only - lock Y to avoid jitter.
     if (isMiddleEdge(curl.corner))
         y = (int)lroundf(curl.startY);
 

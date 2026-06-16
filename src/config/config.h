@@ -4,7 +4,7 @@
 #include <Arduino_GFX_Library.h>
 
 // ============================================================================
-//  Hardware — ESP32-S3 Touch LCD 1.47" (Waveshare)
+//  Hardware - ESP32-S3 Touch LCD 1.47" (Waveshare)
 // ============================================================================
 
 // Display
@@ -28,7 +28,7 @@
 #define ROTATION 0 // 0=portrait, 1=landscape, 2=portrait-flip, 3=landscape-flip
 
 // ============================================================================
-//  Animation tuning — adjust these to change the feel
+//  Animation tuning - adjust these to change the feel
 // ============================================================================
 
 // How close a touch must be to a screen corner (px) to start a corner curl.
@@ -47,7 +47,7 @@
 #define AUTO_ANIM_SPEED 0.10f
 
 // ============================================================================
-//  Pages — add, remove, or recolor to customise
+//  Pages - add, remove, or recolor to customise
 // ============================================================================
 
 #define PAGE_COUNT 10

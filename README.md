@@ -1,27 +1,32 @@
-# Page-Curl Demo — ESP32-S3 Touch LCD 1.47"
+# Page-Curl Demo - ESP32-S3 Touch LCD 1.47"
 
-A realistic **page-turning animation** for the Waveshare ESP32-S3 Touch LCD 1.47" module. Touch a corner or swipe from an edge to curl and flip through colored pages — just like turning real paper.
+A realistic **page-turning animation** for the Waveshare ESP32-S3 Touch LCD 1.47" module. Touch a corner or swipe from an edge to curl and flip through colored pages - just like turning real paper.
 
 Built with [Arduino_GFX](https://github.com/moononournation/Arduino-GFX-Library) and PlatformIO. No LVGL dependency.
+
+<p align="center">
+  <img src="resources/ESP32-S3-Touch-LCD-1.47-details-1.jpg" width="480" alt="ESP32-S3 Touch LCD 1.47 board">
+</p>
 
 ---
 
 ## Features
 
-- **Corner curls** — grab any screen corner and drag diagonally to flip
-- **Edge swipes** — swipe from the left or right edge for a horizontal page turn
-- **Physics-based animation** — spring-damper settle with critically-damped motion
-- **Flicker-free rendering** — off-screen canvas flushed to the display in a single SPI transfer
-- **Paper-fold geometry** — reflected polygon, crease shadow and highlight effects
-- **Configurable** — adjust touch zones, animation speed, commit thresholds, and page colors
+- **Corner curls** - grab any screen corner and drag diagonally to flip
+- **Edge swipes** - swipe from the left or right edge for a horizontal page turn
+- **Physics-based animation** - spring-damper settle with critically-damped motion
+- **Flicker-free rendering** - off-screen canvas flushed to the display in a single SPI transfer
+- **Paper-fold geometry** - reflected polygon, crease shadow and highlight effects
+- **Configurable** - adjust touch zones, animation speed, commit thresholds, and page colors
 
 ---
 
 ## Hardware
 
+**Board**: [Waveshare ESP32-S3 Touch LCD 1.47"](https://www.waveshare.com/esp32-s3-touch-lcd-1.47.htm)
+
 | Component | Details |
 |-----------|---------|
-| Board | Waveshare ESP32-S3 Touch LCD 1.47" |
 | Display | 172×320 pixels, ST7789 / JD9853 controller, SPI |
 | Touch | AXS5106L capacitive touch, I2C |
 | MCU | ESP32-S3 (Xtensa dual-core, 240 MHz) |
@@ -115,6 +120,10 @@ page-curl-demo/
 
 ## How it works
 
+<p align="center">
+  <img src="resources/infographic.png" width="640" alt="Page-curl algorithm infographic">
+</p>
+
 ### State machine
 
 ```
@@ -144,13 +153,13 @@ If none are met, the page springs back.
 ### Fold geometry
 
 The fold line (crease) is the perpendicular bisector of the segment between:
-- The **origin** — the fixed screen corner/edge-point
-- The **dragged point** — where the user's finger is
+- The **origin** - the fixed screen corner/edge-point
+- The **dragged point** - where the user's finger is
 
 The screen is split into two half-planes by this crease:
-1. **Near half** — shows the current page (drawn normally)
-2. **Far half** — filled with the next page's background color
-3. **Reflected region** — the far half reflected across the crease, clipped to the screen, drawn in the paper-back color
+1. **Near half** - shows the current page (drawn normally)
+2. **Far half** - filled with the next page's background color
+3. **Reflected region** - the far half reflected across the crease, clipped to the screen, drawn in the paper-back color
 
 Crease shadow and highlight lines are drawn along the fold for realism.
 
@@ -189,10 +198,10 @@ Everything you might want to tweak lives in `src/config/config.h`:
 ### Change pages
 
 Edit the `PAGES` array in `src/config/config.h`. Each entry has:
-- `bgColor` — background color (RGB565)
-- `textColor` — title text color
-- `foldColor` — color of the paper back visible when folded
-- `title` — page title string
+- `bgColor` - background color (RGB565)
+- `textColor` - title text color
+- `foldColor` - color of the paper back visible when folded
+- `title` - page title string
 
 To add more pages, increase `PAGE_COUNT` and add entries:
 
@@ -242,4 +251,4 @@ PlatformIO handles all library dependencies automatically on first build.
 
 This example code is released into the **public domain** (CC0). Use it however you like.
 
-The touch driver (`esp_lcd_touch_axs5106l`) is derived from Waveshare example code — check their license terms if redistributing.
+The touch driver (`esp_lcd_touch_axs5106l`) is derived from Waveshare example code - check their license terms if redistributing.
